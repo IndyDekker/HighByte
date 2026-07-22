@@ -1,0 +1,2590 @@
+{
+  "productInfo" : {
+    "company" : "HighByte",
+    "product" : "IntelligenceHub",
+    "version" : "4.5.0",
+    "build" : "2026.6.4.172",
+    "stage" : "Beta"
+  },
+  "license" : {
+    "signature" : "J8lITrKru52ZBW2RMhGx2cBydxpUl5nfzisCBl2sH1bSzduxLLKDoSYJbpU/SXfjNEwkYKARiPx5DQGYffBaqpZrSOIYWiF5Sag83OzUZqW3983TjKcEdcZRDnP2CuaLCAe8YIiXfHB0uk5J3hekiX4A/8LV0xoXo4Sfj4grIxwKBMcqVQP3bpUT7n5k4RwegyxACZ2NYX5cUIjajVIC3qYZoiqdBbrUi3LdFfT8lpB0Oh5dCK3I988vi20zgHzALa8f+uVL7nvGG76zcWLWFNGVDGppEckldyt8H1mzn6kKpkUHjNA+Qw/encWsmxryFWuEgCksSrQhY7c4D9XV/A==",
+    "license" : "{\"licenseVersion\":1,\"licenseNumber\":\"5124831890\",\"companyName\":\"Novotek Benelux Netherlands\",\"startDate\":\"2023-01-01\",\"endDate\":\"2026-12-31\",\"entitlements\":[\"product_hb_trial\"],\"productVersion\":\"\"}"
+  },
+  "project" : {
+    "version" : 14,
+    "connections" : [ {
+      "name" : "Scheduler_Database",
+      "uri" : "jdbc.sqlserver://win-kukra6rdk7t:1433",
+      "tags" : [ "Fetch_data" ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "writeThrottle" : {
+        "enabled" : false,
+        "maxBatchSizePerTarget" : 1000,
+        "batchDelay" : {
+          "duration" : 20,
+          "units" : "Milliseconds"
+        }
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "strategy" : {
+          "type" : "default"
+        },
+        "database" : "GanttMultiuser",
+        "username" : "ganttAdmin",
+        "password" : {
+          "type" : "Encrypted",
+          "value" : {
+            "keyId" : "3nRVTjQQaGsCK9taOMuHDw==",
+            "iv" : "mQ2utxhHjYUJu3HC1NWftg==",
+            "ciphertext" : "kAGM/Haa8xnpX2KI8zV3Hg=="
+          }
+        }
+      }
+    }, {
+      "name" : "Scheduler_Endpoint",
+      "uri" : "rest.client://test",
+      "description" : "Fetches orders from scheduler via REST API",
+      "tags" : [ "Scheduler" ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "writeThrottle" : {
+        "enabled" : false,
+        "maxBatchSizePerTarget" : 1000,
+        "batchDelay" : {
+          "duration" : 20,
+          "units" : "Milliseconds"
+        }
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "authentication" : {
+          "type" : "Bearer Token",
+          "options" : {
+            "token" : "vcaq2quoou_hxtzq7d67e4tghnw1de7"
+          }
+        },
+        "baseURL" : "http://172.17.185.157:10003/scheduler/v1",
+        "header" : [ {
+          "name" : "accept",
+          "value" : "application/json"
+        } ]
+      }
+    }, {
+      "name" : "mqtt",
+      "uri" : "mqtt://localhost:1885",
+      "tags" : [ ],
+      "writes" : {
+        "flattenModeledValues" : false
+      },
+      "writeThrottle" : {
+        "enabled" : false,
+        "maxBatchSizePerTarget" : 1000,
+        "batchDelay" : {
+          "duration" : 20,
+          "units" : "Milliseconds"
+        }
+      },
+      "subscriptions" : { },
+      "storeForward" : {
+        "enabled" : false,
+        "maxEntries" : 100,
+        "waitOnFailureInterval" : {
+          "duration" : 1,
+          "units" : "Seconds"
+        }
+      },
+      "settings" : {
+        "connectionTimeoutSeconds" : 10,
+        "keepAliveSeconds" : 60,
+        "requestTimeoutMS" : 100,
+        "maxInflight" : 1000,
+        "cleanSession" : true,
+        "mcpEnabled" : "disabled",
+        "ssl" : false,
+        "redundantBrokers" : [ ],
+        "inputDiscovery" : ""
+      }
+    } ],
+    "conditions" : [ ],
+    "inputs" : [ {
+      "name" : "ResourceById",
+      "connection" : "Scheduler_Database",
+      "type" : "jdbc.sqlserver",
+      "qualifier" : {
+        "type" : "query",
+        "index" : {
+          "enabled" : false,
+          "indexName" : "",
+          "indexValue" : ""
+        },
+        "query" : "SELECT [siteId]\n      ,[Id]\n      ,[Name]\n      ,[Type]\n      ,[CostProfileId]\n      ,[Efficiency]\n      ,[OptionMask]\n      ,[GeneralCalendarId]\n      ,[SpecificCalendarId]\n      ,[UseCalendar]\n      ,[OpDurationMode]\n      ,[WeekCostProfileId]\n      ,[Color]\n      ,[InfiniteCapacity]\n      ,[AvailabilityFactor]\n      ,[SchedulingFactor]\n      ,[Priority]\n      ,[BOMWarningMode]\n      ,[RoughScheduling]\n      ,[ResourceGroupId]\n      ,[ResourceTeamId]\n      ,[SelectResourceAutomatically]\n      ,[NotAlternativesFromGroup]\n      ,[GroupAlternativesFromMember]\n      ,[GeneralCalendarType]\n      ,[SchedulingMode]\n      ,[FillingMode]\n      ,[SchedulingHorizon]\n      ,[Description]\n      ,[Volume]\n      ,[MaxStorageTime]\n      ,[WarehouseId]\n      ,[Capacity]\n      ,[ShopFloorLoginName]\n      ,[CreationCalendar]\n      ,[ModificationCalendar]\n      ,[ResourceTypeId]\n      ,[Specifications]\n      ,[AltHierarchy]\n      ,[BookingStatus]\n      ,[BookingGroupId]\n      ,[Location]\n      ,[ExternalId]\n      ,[ProjectId]\n      ,[UtilizationCounter]\n      ,[WorkloadSchedulingHorizon]\n      ,[WorkloadSchedulingOverbookingPercent]\n      ,[WorkloadSchedulingOverbookingStart]\n      ,[OverlapMode]\n      ,[Highlight]\n      ,[ValueProfileId]\n      ,[CleaningInterval]\n      ,[CIPRouteId]\n      ,[CIPRuleId]\n      ,[subOperationRespectParentCalendar]\n      ,[Properties]\n      ,[FrozenPeriod]\n  FROM [GanttMultiuser].[dbo].[EResource] where siteId = '{{this.site}}' and id = '{{this.id}}'\n"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "id",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "G3",
+            "internalType" : "String"
+          }, {
+            "attributeType" : "Internal",
+            "name" : "site",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "AI_DEV",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "GET_Order",
+      "connection" : "Scheduler_Endpoint",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "/plan/orders/{{this.id}}",
+        "isFile" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "id",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "G23",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "GET_Order_Operations",
+      "connection" : "Scheduler_Endpoint",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "/plan/order/{{this.id}}/operations",
+        "isFile" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off",
+        "params" : [ {
+          "name" : "id",
+          "pattern" : "\"G23\""
+        } ],
+        "reference" : "{\"this.id\": \"{{event.value.id}}\"}"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "id",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "G23",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "GET_Resource",
+      "connection" : "Scheduler_Endpoint",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "/plan/resource/{this.id}"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "id",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "G3",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "GET_Started_Orders",
+      "connection" : "Scheduler_Endpoint",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "/plan/orders?filter=order_state_level%20eq%2050",
+        "isFile" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Get_Orders_All",
+      "connection" : "Scheduler_Endpoint",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "/plan/orders"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Get_Resources",
+      "connection" : "Scheduler_Endpoint",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "plan/resources"
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Get_order_G25",
+      "connection" : "Scheduler_Endpoint",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "plan/order/G25",
+        "isFile" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Get_orders_filter",
+      "connection" : "Scheduler_Endpoint",
+      "type" : "rest.client",
+      "qualifier" : {
+        "acceptType" : "*/*",
+        "method" : "GET",
+        "contentType" : "application/json",
+        "includeMetadata" : false,
+        "endpointURL" : "/plan/orders?filter={{this.filter_layout_item}}%20{{this.sign}}%20{{this.state_level}}",
+        "isFile" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "sign",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "eq",
+            "internalType" : "String"
+          }, {
+            "attributeType" : "Internal",
+            "name" : "state_level",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : 20,
+            "internalType" : "String"
+          }, {
+            "attributeType" : "Internal",
+            "name" : "filter_layout_item",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "order_state_level",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "Operations_Order",
+      "connection" : "mqtt",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "Branch",
+        "payloadType" : "json",
+        "qos" : 1,
+        "topic" : "Orders/{{this.topic}}/{{this.order_id}}/Operations/#",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "order_id",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "G22",
+            "internalType" : "String"
+          }, {
+            "attributeType" : "Internal",
+            "name" : "topic",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "Scheduled",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "Order_Execution",
+      "connection" : "mqtt",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "Branch",
+        "payloadType" : "json",
+        "qos" : 0,
+        "topic" : "Orders/Execution/{{this.id}}/#",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "id",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "G22",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "Order_Scheduled",
+      "connection" : "mqtt",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "Branch",
+        "payloadType" : "json",
+        "qos" : 1,
+        "topic" : "Orders/Scheduled/{{this.id}}/#",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "inline",
+        "model" : {
+          "name" : "params",
+          "tags" : [ ],
+          "attributes" : [ {
+            "attributeType" : "Internal",
+            "name" : "id",
+            "nullable" : false,
+            "required" : false,
+            "array" : false,
+            "defaultValue" : "G22",
+            "internalType" : "String"
+          } ]
+        }
+      }
+    }, {
+      "name" : "Orders_Execution",
+      "connection" : "mqtt",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "Branch",
+        "payloadType" : "json",
+        "qos" : 1,
+        "topic" : "Orders/Execution/#",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    }, {
+      "name" : "Orders_Scheduled",
+      "connection" : "mqtt",
+      "type" : "mqtt",
+      "qualifier" : {
+        "inputType" : "Branch",
+        "payloadType" : "json",
+        "qos" : 1,
+        "topic" : "Orders/Scheduled/#",
+        "includeTopic" : false
+      },
+      "cacheLifetime" : {
+        "enabled" : false
+      },
+      "template" : {
+        "type" : "Off"
+      },
+      "parameters" : {
+        "type" : "EmptyParameters"
+      }
+    } ],
+    "outputs" : [ {
+      "name" : "test",
+      "connection" : "mqtt",
+      "type" : "mqtt",
+      "qualifier" : {
+        "qos" : 1,
+        "namedRoot" : false,
+        "breakupArrays" : false,
+        "topic" : "test"
+      }
+    } ],
+    "modeling" : {
+      "models" : [ {
+        "name" : "Group_A_Machine",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "schedulerId",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "name",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Modeled",
+          "name" : "activeOrders",
+          "nullable" : false,
+          "required" : false,
+          "array" : true,
+          "model" : "Orders"
+        } ]
+      }, {
+        "name" : "Operation_Execution",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "id",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "orderId",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "state",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "actualStart",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "actualEnd",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "progressWorkload",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "progressQuantity",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "state_text",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        } ]
+      }, {
+        "name" : "Operation_Scheduled",
+        "tags" : [ "Scheduler" ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "id",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "templateId",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "workload",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "operationSequenceId",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "orderId",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "plannedStart",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "plannedEnd",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "setupTime",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "switchoverTime",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "state",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "state_text",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        } ]
+      }, {
+        "name" : "Order_Metadata",
+        "tags" : [ "Scheduler" ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "Name",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : "String"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Customer",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : "String"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Quantity",
+          "nullable" : false,
+          "required" : true,
+          "array" : false,
+          "internalType" : "String"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Product",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Start_Date",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "DateTime"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "Due_Date",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "DateTime"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "State",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Internal",
+          "name" : "State_Text",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        } ]
+      }, {
+        "name" : "Orders",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "name",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        }, {
+          "attributeType" : "Modeled",
+          "name" : "Operations",
+          "nullable" : false,
+          "required" : false,
+          "array" : true,
+          "model" : "Operation_Scheduled"
+        } ]
+      }, {
+        "name" : "Test",
+        "tags" : [ ],
+        "attributes" : [ {
+          "attributeType" : "Internal",
+          "name" : "test",
+          "nullable" : false,
+          "required" : false,
+          "array" : false,
+          "internalType" : "Any"
+        } ]
+      } ],
+      "instances" : [ {
+        "name" : "G25",
+        "tags" : [ "Scheduler" ],
+        "model" : "Order_Metadata",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "Name",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Get_order_G25",
+              "path" : "",
+              "params" : { },
+              "connectionName" : "Scheduler_Endpoint"
+            }
+          }
+        }, {
+          "name" : "Customer",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Get_order",
+              "path" : "",
+              "params" : { },
+              "connectionName" : "Scheduler_Endpoint"
+            }
+          }
+        }, {
+          "name" : "Quantity",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          }
+        }, {
+          "name" : "Product",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          }
+        }, {
+          "name" : "Start_Date",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          }
+        }, {
+          "name" : "Due_Date",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          }
+        }, {
+          "name" : "State",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          }
+        }, {
+          "name" : "State_Text",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          }
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "GroupA_Machine1",
+        "tags" : [ ],
+        "model" : "Group_A_Machine",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "schedulerId",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "defaultValue" : "G3"
+        }, {
+          "name" : "name",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Input",
+              "name" : "ResourceById",
+              "path" : "[0].Name",
+              "params" : {
+                "id" : null,
+                "site" : null
+              },
+              "connectionName" : "Scheduler_Database"
+            }
+          }
+        }, {
+          "name" : "activeOrders",
+          "expression" : {
+            "type" : "Reference",
+            "reference" : {
+              "type" : "Empty"
+            }
+          },
+          "attributes" : [ {
+            "name" : "name",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Empty"
+              }
+            }
+          }, {
+            "name" : "Operations",
+            "expression" : {
+              "type" : "Reference",
+              "reference" : {
+                "type" : "Empty"
+              }
+            },
+            "attributes" : [ {
+              "name" : "id",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            }, {
+              "name" : "templateId",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            }, {
+              "name" : "workload",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            }, {
+              "name" : "operationSequenceId",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            }, {
+              "name" : "orderId",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            }, {
+              "name" : "plannedStart",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            }, {
+              "name" : "plannedEnd",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            }, {
+              "name" : "setupTime",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            }, {
+              "name" : "switchoverTime",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            }, {
+              "name" : "state",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            }, {
+              "name" : "state_text",
+              "expression" : {
+                "type" : "Reference",
+                "reference" : {
+                  "type" : "Empty"
+                }
+              }
+            } ]
+          } ]
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      }, {
+        "name" : "Test_Instance",
+        "tags" : [ ],
+        "model" : "Test",
+        "rootValueAs" : "Object",
+        "template" : {
+          "type" : "Off"
+        },
+        "executeMode" : "V4",
+        "initExpression" : "",
+        "attributes" : [ {
+          "name" : "test",
+          "expression" : {
+            "type" : "JavaScript",
+            "expression" : "return 120;"
+          }
+        } ],
+        "parameters" : {
+          "type" : "EmptyParameters"
+        }
+      } ]
+    },
+    "pipelines" : [ {
+      "name" : "Fetch_All_Orders_Scheduler",
+      "tags" : [ "Fetch_data", "Scheduler" ],
+      "inputStages" : [ "Read" ],
+      "stages" : [ {
+        "name" : "Read",
+        "display" : {
+          "position" : {
+            "x" : 235,
+            "y" : 2
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "Get_Orders_All",
+            "path" : "",
+            "params" : { },
+            "connectionName" : "Scheduler_Endpoint"
+          }
+        },
+        "outputs" : [ "Breakup" ]
+      }, {
+        "name" : "Breakup",
+        "display" : {
+          "position" : {
+            "x" : 660,
+            "y" : 4
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".BreakupConfig",
+          "breakupType" : "array",
+          "depth" : 1
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 1031,
+            "y" : 4
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "CallableTrigger",
+        "display" : {
+          "position" : {
+            "x" : -407,
+            "y" : 9
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "Fetch_Order_Operations",
+      "description" : "Pipeline that fetches the operations belonging to a specific order. Outputs the using the operation model.",
+      "tags" : [ "Scheduler", "Fetch_data" ],
+      "inputStages" : [ "MergeRead" ],
+      "stages" : [ {
+        "name" : "MergeRead",
+        "display" : {
+          "position" : {
+            "x" : 173,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".MergeReadConfig",
+          "failureOutputs" : [ ],
+          "keyReferences" : [ {
+            "location" : "child",
+            "key" : "operations",
+            "reference" : {
+              "type" : "Advanced",
+              "refType" : "Input",
+              "name" : "Scheduler_Endpoint",
+              "ioName" : "GET_Order_Operations",
+              "path" : "",
+              "params" : "{}"
+            }
+          } ],
+          "inputValueLocation" : "inline",
+          "inputValueKey" : "order_id"
+        },
+        "outputs" : [ "JavaScript_1" ]
+      }, {
+        "name" : "Breakup",
+        "display" : {
+          "position" : {
+            "x" : 934,
+            "y" : -5
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".BreakupConfig",
+          "breakupType" : "array",
+          "depth" : 2
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "JavaScript_1",
+        "display" : {
+          "position" : {
+            "x" : 557,
+            "y" : -4
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".JavaScriptTransformConfig",
+          "transformExpression" : "stage.setValue(event.value.operations);\r\nstage.setMetadata(\"id\", event.value.id);"
+        },
+        "outputs" : [ "Breakup" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 1405,
+            "y" : 5
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "CallableTrigger",
+        "display" : {
+          "position" : {
+            "x" : -471,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "inline",
+            "model" : {
+              "name" : "params",
+              "tags" : [ ],
+              "attributes" : [ {
+                "attributeType" : "Internal",
+                "name" : "id",
+                "nullable" : false,
+                "required" : false,
+                "array" : false,
+                "defaultValue" : "G23",
+                "internalType" : "Any"
+              } ]
+            }
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "Fetch_Started_Orders_PS",
+      "tags" : [ "Scheduler", "Fetch_data" ],
+      "inputStages" : [ "Read" ],
+      "stages" : [ {
+        "name" : "Read",
+        "display" : {
+          "position" : {
+            "x" : 221,
+            "y" : 1
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "GET_Started_Orders",
+            "path" : "",
+            "params" : { },
+            "connectionName" : "Scheduler_Endpoint"
+          }
+        },
+        "outputs" : [ "Breakup" ]
+      }, {
+        "name" : "Breakup",
+        "display" : {
+          "position" : {
+            "x" : 614,
+            "y" : 4
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".BreakupConfig",
+          "breakupType" : "array",
+          "depth" : 1
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 977,
+            "y" : 5
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "CallableTrigger",
+        "display" : {
+          "position" : {
+            "x" : -387,
+            "y" : -3
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "Order_Performance",
+      "description" : "Pipeline that tries to fetches two topics for an order with an input specified in the metadata. \n\nIt fetches the scheduled information and the execution information that is available in the UNS.\n\nthis information should be used to compare the performance of an order where the comparison means how does the scheduled state of the order compare to the actual execution.\n\nNote that it can be that data is incomplete because an order might be in execution. It should also be noted that if the order is not yet in execution there is no execution data at all.",
+      "tags" : [ "Output_AI" ],
+      "inputStages" : [ "MergeRead" ],
+      "stages" : [ {
+        "name" : "MergeRead",
+        "display" : {
+          "position" : {
+            "x" : 185,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".MergeReadConfig",
+          "failureOutputs" : [ ],
+          "keyReferences" : [ {
+            "location" : "child",
+            "key" : "Scheduled",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Order_Scheduled",
+              "path" : "",
+              "params" : {
+                "id" : "{{event.value.order_id}}"
+              },
+              "connectionName" : "mqtt"
+            }
+          }, {
+            "location" : "child",
+            "key" : "Executed",
+            "reference" : {
+              "type" : "Input",
+              "name" : "Order_Execution",
+              "path" : "",
+              "params" : {
+                "id" : "{{event.value.order_id}}"
+              },
+              "connectionName" : "mqtt"
+            }
+          } ],
+          "inputValueLocation" : "inline",
+          "inputValueKey" : "eventIn"
+        },
+        "outputs" : [ "Return" ]
+      }, {
+        "name" : "Return",
+        "display" : {
+          "position" : {
+            "x" : 585,
+            "y" : -4
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReturnConfig"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "APITrigger",
+        "display" : {
+          "position" : {
+            "x" : -363,
+            "y" : 95
+          }
+        },
+        "description" : "Input string with order id",
+        "config" : {
+          "type" : ".TriggerApi",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "inline",
+            "model" : {
+              "name" : "params",
+              "tags" : [ ],
+              "attributes" : [ {
+                "attributeType" : "Internal",
+                "name" : "order_id",
+                "nullable" : false,
+                "required" : false,
+                "array" : false,
+                "defaultValue" : "G22",
+                "internalType" : "Any"
+              } ]
+            }
+          }
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "display" : {
+          "position" : {
+            "x" : -361,
+            "y" : -98
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "inline",
+            "model" : {
+              "name" : "params",
+              "tags" : [ ],
+              "attributes" : [ {
+                "attributeType" : "Internal",
+                "name" : "order_id",
+                "nullable" : false,
+                "required" : false,
+                "array" : false,
+                "defaultValue" : "G22",
+                "internalType" : "Any"
+              } ]
+            }
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "Orders_Execution",
+      "tags" : [ "Scheduler", "Model_data" ],
+      "inputStages" : [ "Start_Possible", "Started", "Released", "Paused" ],
+      "stages" : [ {
+        "name" : "WriteNew",
+        "display" : {
+          "position" : {
+            "x" : 1719,
+            "y" : 3
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.mqtt}}",
+          "connectionType" : "mqtt",
+          "qualifier" : {
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false,
+            "topic" : "Orders/Execution/{{event.value.Name}}/Metadata"
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "metadata",
+        "display" : {
+          "position" : {
+            "x" : 933,
+            "y" : 5
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ModelConfig",
+          "model" : "Order_Metadata",
+          "objectName" : "Order {{event.value.id}}",
+          "initExpression" : "",
+          "attributes" : [ {
+            "name" : "Name",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.name"
+            }
+          }, {
+            "name" : "Customer",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.customer"
+            }
+          }, {
+            "name" : "Quantity",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.quantity"
+            }
+          }, {
+            "name" : "Product",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.productName"
+            }
+          }, {
+            "name" : "Start_Date",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.startCalendar"
+            }
+          }, {
+            "name" : "Due_Date",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.deliveryCalendar"
+            }
+          }, {
+            "name" : "State",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.state"
+            }
+          }, {
+            "name" : "State_Text",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return scheduler_order_state_to_string(event.value.state)"
+            }
+          } ],
+          "expandArray" : false
+        },
+        "outputs" : [ "TimedBuffer", "WriteNew" ]
+      }, {
+        "name" : "WriteNew_1",
+        "display" : {
+          "position" : {
+            "x" : 1722,
+            "y" : -132
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.mqtt}}",
+          "connectionType" : "mqtt",
+          "qualifier" : {
+            "topic" : "Orders/Execution/{{event.metadata.id}}/Operations/{{event.value.id}}",
+            "qos" : 1,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Model_1",
+        "display" : {
+          "position" : {
+            "x" : 1315,
+            "y" : -135
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ModelConfig",
+          "model" : "Operation_Execution",
+          "objectName" : "",
+          "initExpression" : "",
+          "attributes" : [ {
+            "name" : "id",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.id"
+            }
+          }, {
+            "name" : "orderId",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.metadata.id"
+            }
+          }, {
+            "name" : "state",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.state"
+            }
+          }, {
+            "name" : "actualStart",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.actualStartCalendar"
+            }
+          }, {
+            "name" : "actualEnd",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.a"
+            }
+          }, {
+            "name" : "progressWorkload",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.progressWorkload"
+            }
+          }, {
+            "name" : "progressQuantity",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.progressQuantity"
+            }
+          }, {
+            "name" : "state_text",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return scheduler_operation_state_to_string(event.value.state)"
+            }
+          } ],
+          "expandArray" : false
+        },
+        "outputs" : [ "WriteNew_1" ]
+      }, {
+        "name" : "Subpipeline",
+        "display" : {
+          "position" : {
+            "x" : 935,
+            "y" : -121
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".SubPipelineConfig",
+          "failureOutputs" : [ ],
+          "reference" : "{{Pipeline.Fetch_Order_Operations}}"
+        },
+        "outputs" : [ "Model_1" ]
+      }, {
+        "name" : "Released",
+        "display" : {
+          "position" : {
+            "x" : 158,
+            "y" : -10
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "Get_orders_filter",
+            "path" : "",
+            "params" : {
+              "sign" : "eq",
+              "state_level" : "30",
+              "filter_layout_item" : null
+            },
+            "connectionName" : "Scheduler_Endpoint"
+          }
+        },
+        "outputs" : [ "Breakup" ]
+      }, {
+        "name" : "Breakup",
+        "display" : {
+          "position" : {
+            "x" : 523,
+            "y" : 60
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".BreakupConfig",
+          "breakupType" : "array",
+          "depth" : 1
+        },
+        "outputs" : [ "metadata", "Subpipeline" ]
+      }, {
+        "name" : "Start_Possible",
+        "display" : {
+          "position" : {
+            "x" : 158,
+            "y" : 109
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "Get_orders_filter",
+            "path" : "",
+            "params" : {
+              "sign" : "eq",
+              "state_level" : "40",
+              "filter_layout_item" : null
+            },
+            "connectionName" : "Scheduler_Endpoint"
+          }
+        },
+        "outputs" : [ "Breakup" ]
+      }, {
+        "name" : "Started",
+        "display" : {
+          "position" : {
+            "x" : 158,
+            "y" : 229
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "Get_orders_filter",
+            "path" : "",
+            "params" : {
+              "sign" : "eq",
+              "state_level" : "50",
+              "filter_layout_item" : null
+            },
+            "connectionName" : "Scheduler_Endpoint"
+          }
+        },
+        "outputs" : [ "Breakup" ]
+      }, {
+        "name" : "Paused",
+        "display" : {
+          "position" : {
+            "x" : 158,
+            "y" : 349
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "Get_orders_filter",
+            "path" : "",
+            "params" : {
+              "sign" : "eq",
+              "state_level" : "60",
+              "filter_layout_item" : null
+            },
+            "connectionName" : "Scheduler_Endpoint"
+          }
+        },
+        "outputs" : [ "Breakup" ]
+      }, {
+        "name" : "TimedBuffer",
+        "display" : {
+          "position" : {
+            "x" : 1314,
+            "y" : 151
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TimedBufferConfig",
+          "windowExpression" : "stage.setBufferKey(null);",
+          "windowInterval" : {
+            "duration" : 5,
+            "units" : "Seconds"
+          }
+        },
+        "outputs" : [ "WriteNew_2" ]
+      }, {
+        "name" : "WriteNew_2",
+        "display" : {
+          "position" : {
+            "x" : 1719,
+            "y" : 153
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.mqtt}}",
+          "connectionType" : "mqtt",
+          "qualifier" : {
+            "qos" : 0,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false,
+            "topic" : "Debug/List"
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      } ],
+      "trackActivity" : true,
+      "triggers" : [ {
+        "name" : "CallableTrigger",
+        "display" : {
+          "position" : {
+            "x" : -375,
+            "y" : 1
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "Orders_Scheduled",
+      "tags" : [ "Scheduler", "Model_data" ],
+      "inputStages" : [ "Read" ],
+      "stages" : [ {
+        "name" : "Metadata",
+        "display" : {
+          "position" : {
+            "x" : 1000,
+            "y" : 1
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ModelConfig",
+          "model" : "Order_Metadata",
+          "objectName" : "Order {{event.value.id}}",
+          "initExpression" : "",
+          "attributes" : [ {
+            "name" : "Name",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.name"
+            }
+          }, {
+            "name" : "Customer",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.customer"
+            }
+          }, {
+            "name" : "Quantity",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.quantity"
+            }
+          }, {
+            "name" : "Product",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.productName"
+            }
+          }, {
+            "name" : "Start_Date",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.startCalendar"
+            }
+          }, {
+            "name" : "Due_Date",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.deliveryCalendar"
+            }
+          }, {
+            "name" : "State",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.state"
+            }
+          }, {
+            "name" : "State_Text",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return scheduler_order_state_to_string(event.value.state)"
+            }
+          } ],
+          "expandArray" : false
+        },
+        "outputs" : [ "WriteNew_1" ]
+      }, {
+        "name" : "WriteNew_1",
+        "display" : {
+          "position" : {
+            "x" : 1409,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.mqtt}}",
+          "connectionType" : "mqtt",
+          "qualifier" : {
+            "topic" : "Orders/Scheduled/{{event.value.Name}}/Metadata",
+            "qos" : 1,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false,
+            "filterList" : [ "_name", "_model" ]
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Operation_Fetch",
+        "display" : {
+          "position" : {
+            "x" : 621,
+            "y" : -178
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".SubPipelineConfig",
+          "failureOutputs" : [ ],
+          "reference" : "{{Pipeline.Fetch_Order_Operations}}"
+        },
+        "outputs" : [ "Operations" ]
+      }, {
+        "name" : "WriteNew_2",
+        "display" : {
+          "position" : {
+            "x" : 1408,
+            "y" : -186
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".DynamicWriteConfig",
+          "failureOutputs" : [ ],
+          "connectionReference" : "{{Connection.mqtt}}",
+          "connectionType" : "mqtt",
+          "qualifier" : {
+            "topic" : "Orders/Scheduled/{{event.metadata.id}}/Operations/{{event.value.id}}",
+            "qos" : 1,
+            "namedRoot" : false,
+            "retained" : false,
+            "breakupArrays" : false
+          },
+          "qualifierExpression" : "",
+          "writeReturn" : "ignore"
+        },
+        "outputs" : [ ]
+      }, {
+        "name" : "Operations",
+        "display" : {
+          "position" : {
+            "x" : 1002,
+            "y" : -186
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ModelConfig",
+          "model" : "Operation_Scheduled",
+          "objectName" : "",
+          "initExpression" : "",
+          "attributes" : [ {
+            "name" : "id",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.id"
+            }
+          }, {
+            "name" : "templateId",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.templateOperationId"
+            }
+          }, {
+            "name" : "workload",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.workload"
+            }
+          }, {
+            "name" : "operationSequenceId",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.operationSequenceId"
+            }
+          }, {
+            "name" : "orderId",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.metadata.id"
+            }
+          }, {
+            "name" : "plannedStart",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.startCalendar"
+            }
+          }, {
+            "name" : "plannedEnd",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.endCalendar"
+            }
+          }, {
+            "name" : "setupTime",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.setupTime"
+            }
+          }, {
+            "name" : "switchoverTime",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.switchOverTime"
+            }
+          }, {
+            "name" : "state",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return event.value.state"
+            }
+          }, {
+            "name" : "state_text",
+            "expression" : {
+              "type" : "JavaScript",
+              "expression" : "return scheduler_operation_state_to_string(event.value.state)"
+            }
+          } ],
+          "expandArray" : false
+        },
+        "outputs" : [ "WriteNew_2" ]
+      }, {
+        "name" : "Read",
+        "display" : {
+          "position" : {
+            "x" : 225,
+            "y" : 0
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".ReadConfig",
+          "failureOutputs" : [ ],
+          "reference" : {
+            "type" : "Input",
+            "name" : "Get_orders_filter",
+            "path" : "",
+            "params" : {
+              "sign" : "geq",
+              "state_level" : null,
+              "filter_layout_item" : null
+            },
+            "connectionName" : "Scheduler_Endpoint"
+          }
+        },
+        "outputs" : [ "Breakup" ]
+      }, {
+        "name" : "Breakup",
+        "display" : {
+          "position" : {
+            "x" : 619,
+            "y" : 4
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".BreakupConfig",
+          "breakupType" : "array",
+          "depth" : 1
+        },
+        "outputs" : [ "Operation_Fetch", "Metadata" ]
+      } ],
+      "trackActivity" : false,
+      "triggers" : [ {
+        "name" : "PolledTrigger",
+        "display" : {
+          "position" : {
+            "x" : -407,
+            "y" : 134
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerPolled",
+          "enabled" : false,
+          "interval" : {
+            "duration" : 20,
+            "units" : "Seconds"
+          },
+          "mode" : "interval"
+        }
+      }, {
+        "name" : "CallableTrigger",
+        "display" : {
+          "position" : {
+            "x" : -407,
+            "y" : -139
+          }
+        },
+        "description" : "",
+        "config" : {
+          "type" : ".TriggerCallable",
+          "enabled" : true,
+          "parameters" : {
+            "type" : "EmptyParameters"
+          }
+        }
+      } ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    }, {
+      "name" : "test",
+      "tags" : [ ],
+      "inputStages" : [ ],
+      "stages" : [ ],
+      "trackActivity" : false,
+      "triggers" : [ ],
+      "errorHandler" : {
+        "type" : "default"
+      }
+    } ],
+    "tags" : [ {
+      "name" : "Fetch_data"
+    }, {
+      "name" : "Model_data"
+    }, {
+      "name" : "Output_AI"
+    }, {
+      "name" : "Scheduler"
+    } ],
+    "functions" : [ {
+      "name" : "scheduler_state_to_string",
+      "description" : "",
+      "function" : "function scheduler_order_state_to_string(value) {\r\n  const statusMap = {\r\n    5:  'Incomplete',\r\n    10: 'New',\r\n    15: 'Reserved',\r\n    20: 'Planned',\r\n    30: 'Released',\r\n    40: 'Start possible',\r\n    50: 'Started',\r\n    60: 'Paused',\r\n    70: 'Cancelled',\r\n    80: 'Completed',\r\n    90: 'Deleted',\r\n  };\r\n\r\n  return statusMap[value] ?? `Unknown`;\r\n}\r\n\r\nfunction scheduler_operation_state_to_string(value) {\r\n  const statusMap = {\r\n    10:   'Incomplete',\r\n    15:   'Reserved',\r\n    20:   'Planned',\r\n    30:   'Start possible',\r\n    40:   'Started',\r\n    50:   'Paused',\r\n    60:   'Cancelled',\r\n    70:   'Completed',\r\n    90:   'Deleted',\r\n    1000: 'Splitted',\r\n    1090: 'Splitted and deleted',\r\n    1091: 'Joined and deleted',\r\n  };\r\n\r\n  return statusMap[value] ?? 'Unknown';\r\n}\r\n"
+    } ],
+    "namespace" : [ {
+      "type" : "local",
+      "id" : "d14c4e92-4cba-4ad1-89fc-deb64e1f9756",
+      "name" : "Orders",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "4888e732-a1e5-4586-8229-89097b5872fa",
+      "name" : "Active",
+      "parentNamespaceId" : "d14c4e92-4cba-4ad1-89fc-deb64e1f9756",
+      "reference" : {
+        "type" : "Pipeline",
+        "name" : "Orders_Execution",
+        "path" : "",
+        "params" : { }
+      }
+    }, {
+      "type" : "local",
+      "id" : "dc25241b-cea0-4293-b50e-a40a445b1a02",
+      "name" : "Planned",
+      "parentNamespaceId" : "d14c4e92-4cba-4ad1-89fc-deb64e1f9756",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "0f4aa2c0-1a27-42be-a8fb-785ba758abaf",
+      "name" : "Completed",
+      "parentNamespaceId" : "d14c4e92-4cba-4ad1-89fc-deb64e1f9756",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "91ed9e91-80c3-4f59-a58e-d07a9691d199",
+      "name" : "Barendrecht",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "ab9cce7a-277f-4803-94c2-25ca7c042e64",
+      "name" : "Group A",
+      "parentNamespaceId" : "91ed9e91-80c3-4f59-a58e-d07a9691d199",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "5209a64e-8d28-47af-a5b8-22228ecac3eb",
+      "name" : "Machine 1",
+      "parentNamespaceId" : "ab9cce7a-277f-4803-94c2-25ca7c042e64",
+      "reference" : {
+        "type" : "Instance",
+        "name" : "GroupA_Machine1",
+        "path" : "",
+        "params" : { }
+      }
+    }, {
+      "type" : "local",
+      "id" : "f460c2f0-9b77-4339-86ee-0cfbabafa774",
+      "name" : "Machine 2",
+      "parentNamespaceId" : "ab9cce7a-277f-4803-94c2-25ca7c042e64",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "b9134a4b-c724-4ad9-97b0-c78344d186b7",
+      "name" : "Group B",
+      "parentNamespaceId" : "91ed9e91-80c3-4f59-a58e-d07a9691d199",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "eb33b74b-1c90-4b5f-abd6-e15e6c066d99",
+      "name" : "Saw 1",
+      "parentNamespaceId" : "b9134a4b-c724-4ad9-97b0-c78344d186b7",
+      "reference" : {
+        "type" : "Instance",
+        "name" : "Test_Instance",
+        "path" : "",
+        "params" : { }
+      }
+    }, {
+      "type" : "local",
+      "id" : "5419368f-8d04-49e6-8bcc-d86e2eede714",
+      "name" : "Saw 2",
+      "parentNamespaceId" : "b9134a4b-c724-4ad9-97b0-c78344d186b7",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "0bcf6086-cd01-49b7-a8b5-c52bdb2bc3ba",
+      "name" : "Group C",
+      "parentNamespaceId" : "91ed9e91-80c3-4f59-a58e-d07a9691d199",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "90ffa232-8056-4153-a600-39e33a274b7f",
+      "name" : "1",
+      "parentNamespaceId" : "0bcf6086-cd01-49b7-a8b5-c52bdb2bc3ba",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "a9b74027-d2c0-4439-aecc-7b4c1374c021",
+      "name" : "2",
+      "parentNamespaceId" : "0bcf6086-cd01-49b7-a8b5-c52bdb2bc3ba",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "35778e27-13d3-443c-91fa-cad04852c76c",
+      "name" : "Group D",
+      "parentNamespaceId" : "91ed9e91-80c3-4f59-a58e-d07a9691d199",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "e4bc8570-6602-42df-9a84-ca14b04f3866",
+      "name" : "Line 1",
+      "parentNamespaceId" : "35778e27-13d3-443c-91fa-cad04852c76c",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "30843757-29f3-468b-9eb8-e93d3637a3d0",
+      "name" : "Manpower",
+      "parentNamespaceId" : "91ed9e91-80c3-4f59-a58e-d07a9691d199",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "2ebe0761-106d-443d-95fb-3c83b0efc9d8",
+      "name" : "Employee 1",
+      "parentNamespaceId" : "30843757-29f3-468b-9eb8-e93d3637a3d0",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "a1d95f20-f484-45f2-8494-2eca9ebe8ea6",
+      "name" : "Employee 2",
+      "parentNamespaceId" : "30843757-29f3-468b-9eb8-e93d3637a3d0",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "24f46abc-3514-48b4-9320-c9c95e737be2",
+      "name" : "Employee 3",
+      "parentNamespaceId" : "30843757-29f3-468b-9eb8-e93d3637a3d0",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "81db433a-0e3e-4022-8243-bece1f112837",
+      "name" : "Employee 4",
+      "parentNamespaceId" : "30843757-29f3-468b-9eb8-e93d3637a3d0",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "67acc244-ac65-4b35-9c6c-37cc93e9a4d4",
+      "name" : "Employee 5",
+      "parentNamespaceId" : "30843757-29f3-468b-9eb8-e93d3637a3d0",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "33d06372-7c99-4b21-a064-06939dcb5563",
+      "name" : "Employee 6",
+      "parentNamespaceId" : "30843757-29f3-468b-9eb8-e93d3637a3d0",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "d860a90b-7ef5-419a-9314-869209a2a96c",
+      "name" : "Employee 7",
+      "parentNamespaceId" : "30843757-29f3-468b-9eb8-e93d3637a3d0",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "1c8965a6-5155-41a2-8c79-ee603827d5ad",
+      "name" : "Employee 8",
+      "parentNamespaceId" : "30843757-29f3-468b-9eb8-e93d3637a3d0",
+      "reference" : {
+        "type" : "Empty"
+      }
+    }, {
+      "type" : "local",
+      "id" : "9035d5df-9abc-4e1e-bf91-9a61c57673dd",
+      "name" : "Employee 9",
+      "parentNamespaceId" : "30843757-29f3-468b-9eb8-e93d3637a3d0",
+      "reference" : {
+        "type" : "Empty"
+      }
+    } ],
+    "dictionary" : [ ]
+  },
+  "network" : {
+    "version" : 0,
+    "groups" : [ ],
+    "hubs" : [ ]
+  },
+  "accessControl" : {
+    "apiKeys" : [ {
+      "friendlyName" : "MCP_Test",
+      "expiration" : 1810166399000,
+      "version" : 1,
+      "algorithm" : "SHA-256",
+      "user" : "administrator",
+      "hash" : "HNUlyFKXvXXeKqlg3mHQtUFVAS+19HOH/fWYiDrON+8="
+    } ],
+    "version" : 0,
+    "roles" : [ {
+      "name" : "admin",
+      "policyVersion" : 1,
+      "claims" : [ {
+        "resources" : [ "*" ],
+        "actions" : [ "*" ]
+      } ]
+    }, {
+      "name" : "default",
+      "policyVersion" : 1,
+      "claims" : [ {
+        "resources" : [ "*" ],
+        "actions" : [ "read" ]
+      }, {
+        "resources" : [ "connection", "instance", "pipeline" ],
+        "actions" : [ "*" ]
+      } ]
+    } ],
+    "users" : [ {
+      "name" : "administrator",
+      "credentials" : {
+        "salt" : "Lgqg9wJ8F1BOXN6UQLsKMQ==",
+        "hashedPassword" : "gDNRozFYt+UQIpe69gTPT2+B9gCDs8HElmOrjp7kKd69hhxIBpltwWjBOUXkGQZy3+dK8lTztVWYSTQ9n7sXpQ=="
+      },
+      "policyVersion" : 1,
+      "roles" : [ "admin" ],
+      "claims" : [ ]
+    } ]
+  },
+  "system" : {
+    "version" : 0,
+    "variables" : [ ],
+    "secrets" : [ {
+      "type" : "Encrypted",
+      "name" : "Github_Token",
+      "value" : {
+        "keyId" : "3nRVTjQQaGsCK9taOMuHDw==",
+        "iv" : "E8J+/hbj3y1Ihmbv0xyW5g==",
+        "ciphertext" : "ZsMKc+go3PwWWL+9vDtI0FIHnCEAcBWAziXptMZtfsNFX10FUR/r6WvLEJNIodfN"
+      }
+    }, {
+      "type" : "Encrypted",
+      "name" : "Gitlab_Password",
+      "value" : {
+        "keyId" : "3nRVTjQQaGsCK9taOMuHDw==",
+        "iv" : "gFjSyNp4sLAL3x+CeIEJIQ==",
+        "ciphertext" : "jk4NSy08OHrj4fW7z2sOaEd0pT/zcvBhT8AfWvyD9IeudyVGUBQRCVOmXbzPBcA/"
+      }
+    }, {
+      "type" : "Encrypted",
+      "name" : "Github_Password",
+      "value" : {
+        "keyId" : "3nRVTjQQaGsCK9taOMuHDw==",
+        "iv" : "rKHyinW8pW1+N+w/kDuxmg==",
+        "ciphertext" : "5dT8OopBVNW45tU6mbfY5g=="
+      }
+    } ],
+    "certificates" : [ {
+      "alias" : "ssl-certificate-private-key",
+      "chain" : "MIIEQjCCAyqgAwIBAgIJAOuv+ytOXbKsMA0GCSqGSIb3DQEBCwUAME8xLjAsBgNVBAMMJUhpZ2hCeXRlL0ludGVsbGlnZW5jZUh1YkBiOWNkNTEwNzk1MzQxEDAOBgNVBAoMB1Vua25vd24xCzAJBgNVBAYTAlVTMB4XDTI2MDMyNTExNTgyOVoXDTMxMDMyNDExNTgyOVowTzEuMCwGA1UEAwwlSGlnaEJ5dGUvSW50ZWxsaWdlbmNlSHViQGI5Y2Q1MTA3OTUzNDEQMA4GA1UECgwHVW5rbm93bjELMAkGA1UEBhMCVVMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC3/jSVst9Jvrhol+rIDo4z+D2edvwdEDx4O3Yrcs8ISMjjJfjMC3SigpcudWJGIBzBsYKAZwrnHDZFg77YuZyk+NJc7cyCNF6U+2NQmWRFbfwbCu7kzQq7YJ5MbKUEFjweswxPyei3rVsWcluegjTf2lSgdBBHE1kEf7yMw56wcbMhweiQ1zpwZjICpOeeDOXqcqn1tXJsl67wRcEo4BFLcg4ek+k+K0EZWT+qUizrv/+O49H3Scm06FtojKGF2ZGOCyEYw0YVyd0Wv7g+xWeEZ9JsaWZXO8QvG3g8weTfH7y4lzRok8qHaYqI26wu+xWSYei2Nrce5zriUjEUQ+w1AgMBAAGjggEfMIIBGzBCBgNVHREEOzA5hil1cm46YjljZDUxMDc5NTM0OkhpZ2hCeXRlOkludGVsbGlnZW5jZUh1YoIMYjljZDUxMDc5NTM0MAsGA1UdDwQEAwIC9DAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwCQYDVR0TBAIwADAdBgNVHQ4EFgQUO50QWZLfQIpm8dEZ+WNIm/PGuEowfwYDVR0jBHgwdoAUO50QWZLfQIpm8dEZ+WNIm/PGuEqhU6RRME8xLjAsBgNVBAMMJUhpZ2hCeXRlL0ludGVsbGlnZW5jZUh1YkBiOWNkNTEwNzk1MzQxEDAOBgNVBAoMB1Vua25vd24xCzAJBgNVBAYTAlVTggkA66/7K05dsqwwDQYJKoZIhvcNAQELBQADggEBAGR7e1KAylWKj6N9KzVXd5+5rHZ+6WpdNG6UIZNe8U1BZMrF4kcUbP85/WUkaZ9t4lrK43tJxKYOrdQhNvkd7EIrbkTiYBDG7Mq9QVOGTPZlkgZKJvT9eZ1b6Z2Wn0a+R+LNqXY24wVF0zKeFWWMz3IH2zxWOCNX3AqDMJFUFgGmj7zCK8RXtSKaHWVzVkc0wr6J3taGxLxji1jbHyLtKvKlDDvzOPB75m2DyaizYTJt1pxWO9qOl4jQn27ePxLrF6xQByD6khQQmbyaAv+Wthjt3RxIk1+mM0uIrsLSoS8hOzyrkTPrUIFHIx3cGDaqqE8c59aRHLO8qyrJHc9Uibg=",
+      "encryptKey" : {
+        "type" : "Encrypted",
+        "value" : {
+          "keyId" : "3nRVTjQQaGsCK9taOMuHDw==",
+          "iv" : "yECd81FcJFj+w8YMnhjiJQ==",
+          "ciphertext" : "VVdlPTmJLX2w342/JWxrhZa8ZPodAtffGXs3fv1hQdG6KxIvXPE3dKF4Ar8cIqj4VxN+S+3ZTe+EWlaqIzaXb0EUqplAjR/v2jV8AyJjklGKOB2sboiTn8DicWxnrCYgB7BVsmLmKwhQKUu0F7PKcrCO6Y7nzU/idWzgyekPy2+CzbanvEGB4ONtJfg6DeqSUH4k0dlxHSzkDiPAF0UBTGpAs/gGn8BHtNmYX+I1srC9I7XZX5No/1KcaZmoLuXYq2PYROuHvl7GuhiMnOwYF7ZV459BMlZ4oRSVJbKIhu630yM104BTonXcb4YOa6n7FFUMgxZ38EdLRLVSLKzrUfn9ToH/BPSFgZ6izVe/1TC+e2PKRKFWYHXFg3Hlzj7p3vZ1ECBNqymi7dzuCzn30QdiYWy0xNC9Lv16D1wZmtkGj1ITM26Df8PAQPHSlxSTxeQIlJCvPJ/MZbgSI8cSWw0WgGCNvW1Y3VEAwdLM3qQrxBJUZ1PQWmcAO5iRlWRiA7OHI5kEDdLj86hN84GKnDm62ZHIqBRtU2aPpPqU0Qrn2XFNyNvaIDS9nhPETDWPTQKBkY1tKZbqhY/9rKclV7y1nqSroCG7sq3UOuTU4xWP/GSkA9TNJSH084fm8+4G3ReXetmHHkEiviRS+mF5R1Fg3x8Kd8HabZcGAcMZfcXOcTIprcPruhunAW1kaGMiGHEA1g5at9CCc5SqAKBI3wEPu11KTe/ko4NqIbN2eEWNDhucjOizzTf1wupFBfnIlnBeBTZ7KYgF6W/mYlmqSQOLS4fn1hAcPlT61b1vQvqnh5F/0ZYvUnNDjZAwSFwNP90O5JRCM6Iv3I0xl5C3NcoR3jGE37DwQzcpv+ht4H2PQAzGle1J+CassEnsxJJH3C+ALdv5rrs8OYT2lDafGN0z0ogoVovdhAVxfYgBVuQ+sngidKlEowIgIZh8Jt6087w30+wIye0E+qEyC0YsecccWmmByOPcrZd82mWpispZMpA2TqhWWZqDgaYjSe8bfFGZo+1BK7rMyyLVhQWSg1UZoOimRsQr8tUNUOaMLOPqP8BkDpfsUZhNSMVNU2H8Pl11qXpuIpKU3vdv+GAqD5ps8NKC2ay7tVrbscKsxHuNugR/TGSeF3DQea16FNhzzJx8AJ//3olIlFB5bc6xzfQ08euxxR7sjiUbXhjg1K/VDpFsZhXdldyCHC4UgHJ/S34ulgwjAPJU2sGVZcMcOs8HfNgDXPKOgAXW49sg+JKahB5WGkIkQyP3e2BVYH28J6tMlyLONttiV4tU8LRqkULy0UNde0iipAn3LjAzy2oMmtZv222xw1VsUYLbbtA6hxR35jM+b5WvSSUgKV10rB0vq7JzaPXkaNT9ZoiS+Yw/yjbA+Q++jMfGVT1TpFh12rgihmPCdEhL5LW52wQYnzhmyu3k0qFAr/h+CYXpyCuEtn2n4uFhEF3T2Chj/ETfeHZUonKoCdPviMxJAW8eydrLFU7GxcW9psI+YxFbD/tlWD/yYc8Bqqk7pWb26nsbcu+ybCrSoXgj4SfCXkHeJNNVcSoX/cHjRf4VO45mKkQNJHVBclKuHL4hSRJRgfO1q9ZhayNapP+JgvPG0b2eLfsMqd9TBcA/PYMGSraXZnAGtLWfw+Q+W1ltNB1PNeoMEnX6YqAhBr3pWPHkLpDUCpnrxnIsc38ty5rJ6Ym+f8AJQfvM41g6acjXl83T2graxVS2klSDcAxZXtblOt379GqKlc/QsEdtOUkuCp61iOxr6VIbmr2PxriiNM00DDAy/5TiP3QPvvXcqpF9LGS7TgUsAfv9TYJd3HYFBn9SFYYFcCeKohyog+syeO32gV/ppAO27RlUX0sGZwNOekkGF0zFybkGRNT5r1lnIwazBBKwOxLiOAFk8vnvEfytjINtL4yigCw35a48kIkPV4uVPsWvy7RL7jw5NQdGm1rorYJwrZbPnu7LIXKU850sC68sJWftka74T9itv3qYR04MSynAzKczet5InH3rg7Q2rfNNX8ALb1v2A57RwcTvVyBpFN4JMjksGNt43ai2owv6CkZbWK3oz20DHc8wg5ds2npRmNMKjnVQVcTGO7lHVChVu4KkQDn0RIbd3+nZpkeKV5wXpT7wfe3roA+iPmuakClMN1EuJ9mz/kuyDbaPLqiE"
+        }
+      }
+    } ],
+    "settings" : {
+      "version" : 1,
+      "directories" : { },
+      "api" : {
+        "sessionTimeout" : {
+          "duration" : 8,
+          "units" : "Hours"
+        },
+        "authenticationPreference" : "STAY_LOGGED_IN"
+      },
+      "configuration" : {
+        "scheme" : "http",
+        "schemeCertificate" : "ssl-certificate-private-key",
+        "port" : 45245,
+        "centralConfig" : true,
+        "autoSaveIntervalSeconds" : 60,
+        "backupCopies" : 50,
+        "highByteNamespace" : "enabled",
+        "hubName" : ""
+      },
+      "hbMqttBroker" : {
+        "enabled" : true,
+        "allowAnonymous" : true,
+        "endpoints" : [ {
+          "hostname" : "0.0.0.0",
+          "port" : 1885,
+          "useSSL" : false,
+          "certificateKeyAlias" : "",
+          "protocol" : "mqtt.tcp"
+        }, {
+          "hostname" : "0.0.0.0",
+          "port" : 1886,
+          "useSSL" : false,
+          "certificateKeyAlias" : "",
+          "protocol" : "mqtt.ws"
+        } ]
+      },
+      "httpServer" : {
+        "hostname" : "0.0.0.0",
+        "port" : 8885,
+        "useHttps" : false,
+        "schemeCertificate" : "",
+        "allowAnonymous" : false,
+        "authenticationModes" : [ "API_KEY" ]
+      },
+      "serversConfig" : {
+        "i3xServer" : {
+          "enabled" : false
+        },
+        "mcpServer" : {
+          "enabled" : true,
+          "configTools" : "disabled"
+        },
+        "restDataServer" : {
+          "enabled" : false
+        }
+      },
+      "log" : {
+        "debugLogging" : "NONE",
+        "fileSizeMB" : 100,
+        "logAuditEvents" : false
+      },
+      "redundancy" : {
+        "backup" : {
+          "enabled" : false,
+          "primary" : {
+            "uri" : "",
+            "pingIntervalSeconds" : 10,
+            "pingAttempts" : 1,
+            "pingRequestTimeoutSeconds" : 10
+          }
+        }
+      },
+      "expressionEngine" : {
+        "allowExpressionEval" : false,
+        "allowEnvironmentVariables" : false,
+        "expressionEngineTimeoutSeconds" : 10,
+        "hubBindingName" : "hub",
+        "allowExpressionImports" : false
+      },
+      "backup" : {
+        "mode" : "manual",
+        "cronSchedule" : "0 3 * * *",
+        "repo" : {
+          "type" : "git",
+          "name" : "HubBackup",
+          "uri" : "https://github.com/IndyDekker/HighByte.git",
+          "author" : "HighByte IntelligenceHub",
+          "email" : "<>",
+          "auth" : {
+            "type" : "pass",
+            "username" : "IndyDekker",
+            "password" : {
+              "type" : "Reference",
+              "value" : "Github_Token"
+            }
+          }
+        },
+        "branch" : "highbyte-backup",
+        "deployFile" : "intelligencehub-deployment.json"
+      }
+    }
+  },
+  "remoteConfig" : {
+    "remoteUrl" : "ws://highbyte-centralhub.westeurope.azurecontainer.io:45245/websocket",
+    "token" : "-c_AB3lOLsQ9Ovmbo5Fo62Muew9gbXhb",
+    "clientId" : "eedc64fe-69fd-4d28-9da4-69fc8b78fdf5",
+    "name" : "DEV_Indy",
+    "features" : {
+      "centralConfig" : true,
+      "centralData" : true
+    }
+  }
+}
